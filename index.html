@@ -543,7 +543,10 @@ footer .logo{color:#fff;padding:0}
   </div>
 </footer>
 
-<script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getFirestore,collection,addDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const recruitmentApp=initializeApp({apiKey:"AIzaSyDIHgC-_8-nVOqekm_fiJ2oAgFlZVWhXM0",authDomain:"darna-mall-216.firebaseapp.com",projectId:"darna-mall-216",storageBucket:"darna-mall-216.firebasestorage.app",messagingSenderId:"1097719045754",appId:"1:1097719045754:web:8ea04cb5154f149743e5c3"},"darnaMallOfficialRecruitment"),recruitmentDb=getFirestore(recruitmentApp);
 (function(){
   // Adresse de l'application PWA : à renseigner pour activer les boutons « Ouvrir l'application ».
   var APP_URL='https://darnamall.github.io/-darna-mall/';
@@ -579,29 +582,21 @@ footer .logo{color:#fff;padding:0}
   document.getElementById('next').addEventListener('click',function(){step(1)});
 
   var jobForm=document.getElementById('jobForm');
-  if(jobForm){jobForm.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(!jobForm.reportValidity())return;
-    var d=new FormData(jobForm);
-    var ar=root.lang==='ar';
-    var labels=ar?{
-      name:'الاسم واللقب',email:'البريد الإلكتروني',phone:'الهاتف / واتساب',location:'المدينة / الولاية',
-      role:'الوظيفة المطلوبة',experience:'الخبرة والمهارات',motivation:'سبب الرغبة في الانضمام',
-      cv:'رابط السيرة الذاتية أو الأعمال',availability:'التوفر'
-    }:{
-      name:'Nom et prénom',email:'E-mail',phone:'Téléphone / WhatsApp',location:'Ville / Gouvernorat',
-      role:'Poste souhaité',experience:'Expérience et compétences',motivation:'Motivation',
-      cv:'Lien CV / portfolio',availability:'Disponibilité'
-    };
-    var keys=['name','email','phone','location','role','experience','motivation','cv','availability'];
-    var body=keys.map(function(k){return labels[k]+' : '+(d.get(k)||'—')}).join('\n\n');
-    var subject=ar?'Candidature pour rejoindre DARNA MALL':'Candidature – Rejoindre DARNA MALL';
-    var mail='mailto:darna.market216@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-    var status=document.getElementById('jobStatus');
-    status.textContent=ar?'سيتم فتح تطبيق البريد الإلكتروني لإرسال ترشحك.':'Votre application e-mail va s’ouvrir pour envoyer votre candidature.';
-    window.location.href=mail;
+  if(jobForm){jobForm.addEventListener('submit',async function(e){
+    e.preventDefault();if(!jobForm.reportValidity())return;
+    var d=new FormData(jobForm),ar=root.lang==='ar',status=document.getElementById('jobStatus'),button=jobForm.querySelector('[type="submit"]');
+    button.disabled=true;status.textContent=ar?'جارٍ إرسال طلبك بأمان...':'Envoi sécurisé de votre candidature...';
+    try{await addDoc(collection(recruitmentDb,'recruitmentApplications'),{
+      name:String(d.get('name')||'').trim().slice(0,100),email:String(d.get('email')||'').trim().toLowerCase().slice(0,160),
+      phone:String(d.get('phone')||'').trim().slice(0,30),location:String(d.get('location')||'').trim().slice(0,100),
+      role:String(d.get('role')||'').trim().slice(0,120),experience:String(d.get('experience')||'').trim().slice(0,2500),
+      motivation:String(d.get('motivation')||'').trim().slice(0,2500),cv:String(d.get('cv')||'').trim().slice(0,500),
+      availability:String(d.get('availability')||'').trim().slice(0,120),consent:true,status:'new',createdAt:serverTimestamp()
+    });status.textContent=ar?'تم استلام طلبك بنجاح. سنتواصل معك بعد مراجعته.':'Votre candidature a bien été reçue. Nous vous contacterons après examen.';jobForm.reset()
+    }catch(error){console.error(error);status.textContent=ar?'تعذر إرسال الطلب الآن. حاول مرة أخرى لاحقًا.':'Impossible d’envoyer la candidature pour le moment. Réessayez plus tard.'}
+    finally{button.disabled=false}
   });}
-
+  
   document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){
     var t=b.getAttribute('data-copy');var o=b.innerHTML;
     var done=function(){b.textContent=root.lang==='ar'?'تم النسخ':'Copié';setTimeout(function(){b.innerHTML=o},1400)};
