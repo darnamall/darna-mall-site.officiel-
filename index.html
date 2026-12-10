@@ -170,6 +170,24 @@ footer p{color:var(--band-muted);font-size:.95rem;margin-top:12px;max-width:34ch
 footer .logo{color:#fff;padding:0}
 .copy{margin-top:34px;padding-top:20px;border-top:1px solid #1E4338;font-size:.85rem;color:var(--band-muted)}
 @media (max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>:first-child{grid-column:1/-1}}
+
+/* Recruitment form */
+.job-intro{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin:30px 0;padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--tint)}
+.job-intro strong{font-size:1.1rem}.job-intro p{color:var(--muted);margin-top:6px}
+.job-note{padding:10px 14px;border-radius:999px;background:var(--surface);color:var(--green);font-weight:700;font-size:.88rem}
+.job-form{margin:26px 0 60px;padding:clamp(20px,4vw,38px);border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:0 14px 45px #123b300d}
+.job-form-head{margin-bottom:24px}.job-form-head h2{font-size:clamp(1.45rem,3vw,2rem)}.job-form-head p{margin-top:8px;color:var(--muted)}
+.job-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.job-fields label{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:.94rem}
+.job-fields label.full{grid-column:1/-1}
+.job-fields input,.job-fields select,.job-fields textarea{width:100%;min-width:0;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:inherit;font-weight:400;outline:none}
+.job-fields input:focus,.job-fields select:focus,.job-fields textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 15%,transparent)}
+.job-fields textarea{resize:vertical;min-height:112px}
+.job-consent{display:flex;align-items:flex-start;gap:11px;margin:22px 0;font-size:.92rem;color:var(--muted)}
+.job-consent input{width:18px;height:18px;flex:none;margin-top:5px;accent-color:var(--green)}
+.job-submit{border:0}.job-help,.job-status{margin-top:12px;color:var(--muted);font-size:.88rem}
+@media(max-width:650px){.job-intro{grid-template-columns:1fr}.job-note{justify-self:start}.job-fields{grid-template-columns:1fr}.job-fields label.full{grid-column:auto}.job-form{padding:20px 16px}}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -194,6 +212,7 @@ footer .logo{color:#fff;padding:0}
         <a href="#vendeur" data-r="vendeur"><span data-l="fr">Parcours vendeur</span><span data-l="ar">رحلة البائع</span></a>
         <a href="#a-propos" data-r="a-propos"><span data-l="fr">À propos</span><span data-l="ar">من نحن</span></a>
         <a href="#contact" data-r="contact"><span data-l="fr">Contact</span><span data-l="ar">اتصل بنا</span></a>
+        <a href="#recrutement" data-r="recrutement"><span data-l="fr">Recrutement</span><span data-l="ar">العمل معنا</span></a>
       </nav>
       <button class="lang" id="langBtn" type="button" aria-label="Changer de langue / تغيير اللغة"><span data-l="fr">العربية</span><span data-l="ar">Français</span></button>
     </div>
@@ -204,6 +223,7 @@ footer .logo{color:#fff;padding:0}
       <a href="#a-propos" data-r="a-propos"><span data-l="fr">À propos</span><span data-l="ar">من نحن</span></a>
       <a href="#developpeur" data-r="developpeur"><span data-l="fr">Développeur</span><span data-l="ar">المطوّر</span></a>
       <a href="#contact" data-r="contact"><span data-l="fr">Contact</span><span data-l="ar">اتصل بنا</span></a>
+      <a href="#recrutement" data-r="recrutement"><span data-l="fr">Rejoindre l'équipe</span><span data-l="ar">انضم إلى الفريق</span></a>
     </nav>
   </div>
 </header>
@@ -381,6 +401,49 @@ footer .logo{color:#fff;padding:0}
   </div>
 </section>
 
+
+<!-- RECRUTEMENT -->
+<section class="page" id="p-recrutement">
+  <div class="doc wide">
+    <div class="eyebrow"><span data-l="fr">Carrières · DARNA MALL</span><span data-l="ar">فرص العمل · دارنا مول</span></div>
+    <h1><span data-l="fr">Rejoignez notre équipe</span><span data-l="ar">انضم إلى فريقنا</span></h1>
+    <p class="lead"><span data-l="fr">Vous souhaitez participer au développement de Darna Mall ? Présentez-vous et dites-nous comment vous pourriez contribuer à notre aventure.</span><span data-l="ar">هل ترغب في المساهمة في تطوير دارنا مول؟ عرّفنا بنفسك وأخبرنا كيف يمكنك الإضافة إلى فريقنا.</span></p>
+    <div class="job-intro">
+      <div><strong><span data-l="fr">Une équipe qui construit local.</span><span data-l="ar">فريق يبني مشروعًا تونسيًا.</span></strong><p><span data-l="fr">Nous accueillons les candidatures motivées, même pour un premier projet ou une collaboration à distance.</span><span data-l="ar">نرحّب بالترشحات الجادة، حتى لمن يخوض تجربته الأولى أو يرغب في التعاون عن بُعد.</span></p></div>
+      <div class="job-note"><span data-l="fr">Candidature libre · Toutes les régions de Tunisie</span><span data-l="ar">ترشح مفتوح · جميع ولايات تونس</span></div>
+    </div>
+    <form class="job-form" id="jobForm">
+      <div class="job-form-head"><h2><span data-l="fr">Formulaire de candidature</span><span data-l="ar">استمارة الترشح</span></h2><p><span data-l="fr">Les champs marqués d'un * sont obligatoires.</span><span data-l="ar">الحقول التي تحمل * إجبارية.</span></p></div>
+      <div class="job-fields">
+        <label><span data-l="fr">Nom et prénom *</span><span data-l="ar">الاسم واللقب *</span><input name="name" autocomplete="name" required maxlength="100" placeholder=" "></label>
+        <label><span data-l="fr">Adresse e-mail *</span><span data-l="ar">البريد الإلكتروني *</span><input name="email" type="email" autocomplete="email" required maxlength="160" placeholder=" "></label>
+        <label><span data-l="fr">Téléphone / WhatsApp *</span><span data-l="ar">الهاتف / واتساب *</span><input name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+216"></label>
+        <label><span data-l="fr">Ville / Gouvernorat *</span><span data-l="ar">المدينة / الولاية *</span><input name="location" required maxlength="100" placeholder=" "></label>
+        <label class="full"><span data-l="fr">Poste souhaité *</span><span data-l="ar">الوظيفة المطلوبة *</span>
+          <select name="role" required>
+            <option value="" selected disabled><span data-l="fr">Choisir un poste</span>Choisir un poste / اختر وظيفة</option>
+            <option>Community Manager / إدارة صفحات التواصل</option>
+            <option>Support client / دعم العملاء</option>
+            <option>Modération / مراقبة المحتوى</option>
+            <option>Commercial & partenariats / مبيعات وشراكات</option>
+            <option>Développement & technique / تطوير وتقنية</option>
+            <option>Création de contenu / صناعة المحتوى</option>
+            <option>Autre / وظيفة أخرى</option>
+          </select>
+        </label>
+        <label class="full"><span data-l="fr">Votre expérience et vos compétences *</span><span data-l="ar">خبراتك ومهاراتك *</span><textarea name="experience" required rows="4" maxlength="2500" placeholder=" "></textarea></label>
+        <label class="full"><span data-l="fr">Pourquoi souhaitez-vous rejoindre DARNA MALL ? *</span><span data-l="ar">لماذا تريد الانضمام إلى دارنا مول؟ *</span><textarea name="motivation" required rows="4" maxlength="2500" placeholder=" "></textarea></label>
+        <label class="full"><span data-l="fr">Lien vers votre CV ou portfolio (facultatif)</span><span data-l="ar">رابط سيرتك الذاتية أو أعمالك (اختياري)</span><input name="cv" type="url" maxlength="500" placeholder="https://"></label>
+        <label class="full"><span data-l="fr">Disponibilité (facultatif)</span><span data-l="ar">متى يمكنك البدء؟ (اختياري)</span><input name="availability" maxlength="120" placeholder=" "></label>
+      </div>
+      <label class="job-consent"><input type="checkbox" name="consent" required><span><span data-l="fr">J'accepte que les informations fournies soient utilisées uniquement pour étudier ma candidature.</span><span data-l="ar">أوافق على استخدام المعلومات التي قدمتها لدراسة ترشحي فقط.</span></span></label>
+      <button class="btn job-submit" type="submit"><span data-l="fr">Envoyer ma candidature</span><span data-l="ar">إرسال طلب الترشح</span><span aria-hidden="true">↗</span></button>
+      <p class="job-help"><span data-l="fr">Après validation, votre application e-mail s'ouvrira avec votre candidature préparée. Vous pourrez la vérifier puis l'envoyer.</span><span data-l="ar">بعد التأكيد، سيفتح تطبيق البريد الإلكتروني مع طلبك جاهزًا. يمكنك مراجعته ثم إرساله.</span></p>
+      <p class="job-status" id="jobStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section class="page" id="p-contact">
   <div class="doc wide">
@@ -471,6 +534,7 @@ footer .logo{color:#fff;padding:0}
       <div>
         <h3><span data-l="fr">Aide et légal</span><span data-l="ar">مساعدة وقانوني</span></h3>
         <a href="#contact"><span data-l="fr">Contact</span><span data-l="ar">اتصل بنا</span></a>
+        <a href="#recrutement"><span data-l="fr">Rejoindre l'équipe</span><span data-l="ar">العمل معنا</span></a>
         <a href="#confidentialite"><span data-l="fr">Confidentialité</span><span data-l="ar">الخصوصية</span></a>
         <a href="#conditions"><span data-l="fr">Conditions d'utilisation</span><span data-l="ar">شروط الاستخدام</span></a>
       </div>
@@ -485,7 +549,7 @@ footer .logo{color:#fff;padding:0}
   var APP_URL='https://darnamall.github.io/-darna-mall/';
 
   var root=document.documentElement;
-  var routes=['accueil','client','vendeur','a-propos','developpeur','contact','confidentialite','conditions'];
+  var routes=['accueil','client','vendeur','a-propos','developpeur','contact','recrutement','confidentialite','conditions'];
   function setLang(l){root.lang=l;root.dir=(l==='ar')?'rtl':'ltr';try{localStorage.setItem('dm-lang',l)}catch(e){}}
   var saved='fr';try{saved=localStorage.getItem('dm-lang')||'fr'}catch(e){}
   setLang(saved==='ar'?'ar':'fr');
@@ -513,6 +577,30 @@ footer .logo{color:#fff;padding:0}
   function step(dir){var w=shots.firstElementChild.getBoundingClientRect().width+24;shots.scrollBy({left:dir*w*(root.dir==='rtl'?-1:1),behavior:'smooth'})}
   document.getElementById('prev').addEventListener('click',function(){step(-1)});
   document.getElementById('next').addEventListener('click',function(){step(1)});
+
+  var jobForm=document.getElementById('jobForm');
+  if(jobForm){jobForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!jobForm.reportValidity())return;
+    var d=new FormData(jobForm);
+    var ar=root.lang==='ar';
+    var labels=ar?{
+      name:'الاسم واللقب',email:'البريد الإلكتروني',phone:'الهاتف / واتساب',location:'المدينة / الولاية',
+      role:'الوظيفة المطلوبة',experience:'الخبرة والمهارات',motivation:'سبب الرغبة في الانضمام',
+      cv:'رابط السيرة الذاتية أو الأعمال',availability:'التوفر'
+    }:{
+      name:'Nom et prénom',email:'E-mail',phone:'Téléphone / WhatsApp',location:'Ville / Gouvernorat',
+      role:'Poste souhaité',experience:'Expérience et compétences',motivation:'Motivation',
+      cv:'Lien CV / portfolio',availability:'Disponibilité'
+    };
+    var keys=['name','email','phone','location','role','experience','motivation','cv','availability'];
+    var body=keys.map(function(k){return labels[k]+' : '+(d.get(k)||'—')}).join('\\n\\n');
+    var subject=ar?'Candidature pour rejoindre DARNA MALL':'Candidature – Rejoindre DARNA MALL';
+    var mail='mailto:darna.market216@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    var status=document.getElementById('jobStatus');
+    status.textContent=ar?'سيتم فتح تطبيق البريد الإلكتروني لإرسال ترشحك.':'Votre application e-mail va s’ouvrir pour envoyer votre candidature.';
+    window.location.href=mail;
+  });}
 
   document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){
     var t=b.getAttribute('data-copy');var o=b.innerHTML;
