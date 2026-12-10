@@ -594,7 +594,7 @@ footer .logo{color:#fff;padding:0}
       cv:'Lien CV / portfolio',availability:'Disponibilité'
     };
     var keys=['name','email','phone','location','role','experience','motivation','cv','availability'];
-    var body=keys.map(function(k){return labels[k]+' : '+(d.get(k)||'—')}).join('\\n\\n');
+    var body=keys.map(function(k){return labels[k]+' : '+(d.get(k)||'—')}).join('\n\n');
     var subject=ar?'Candidature pour rejoindre DARNA MALL':'Candidature – Rejoindre DARNA MALL';
     var mail='mailto:darna.market216@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
     var status=document.getElementById('jobStatus');
